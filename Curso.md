@@ -1,3 +1,5 @@
+Para programar Arduino (com C++), é necessário usar a Arduino IDE. Você pode instalar ela para Windows, Linux e macOS: https://www.arduino.cc/en/software
+
 ## Conceitos básicos de Arduino/C++
 
 ### Sintaxe:
