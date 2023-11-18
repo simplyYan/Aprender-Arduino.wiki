@@ -1,4 +1,4 @@
-Para programar Arduino (com C++), é necessário usar a Arduino IDE. Você pode instalar ela para Windows, Linux e macOS: https://www.arduino.cc/en/software
+Para programar Arduino (com C++), é necessário usar a Arduino IDE. Você pode instalar ela para Windows, Linux e macOS: https://www.arduino.cc/en/software. Mas de forma provisória, você pode usar o editor online (web): https://create.arduino.cc/editor
 
 ## Conceitos básicos de Arduino/C++
 
