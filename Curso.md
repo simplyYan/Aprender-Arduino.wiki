@@ -1900,6 +1900,77 @@ Claro, vou explicar sobre o micro:bit e o ATtiny:
 - Tanto o micro:bit quanto o ATtiny têm seu espaço em diferentes tipos de projetos, cada um com suas vantagens e usos específicos.
 - A escolha entre eles depende das necessidades do projeto, dos recursos desejados e da familiaridade com a programação e a plataforma.
 
+### Introdução ao Bluetooth:
+
+- **O que é Bluetooth?** É uma tecnologia de comunicação sem fio de curto alcance usada para transmitir dados entre dispositivos próximos.
+
+### Módulos Bluetooth:
+
+Existem diferentes módulos Bluetooth disponíveis para uso com o Arduino, sendo o HC-05 e o HC-06 dois dos mais comuns. Eles são módulos serial para Bluetooth que permitem a comunicação sem fio entre o Arduino e outros dispositivos.
+
+### Conexão do Módulo Bluetooth ao Arduino:
+
+#### Conexões Físicas:
+
+- **VCC:** Conectado ao 5V do Arduino ou a uma fonte de alimentação.
+- **GND:** Conectado ao terra (GND) do Arduino.
+- **TXD (Transmit Data) e RXD (Receive Data):** Conectados aos pinos TX e RX do Arduino, respectivamente. (Lembre-se de usar resistores de nível lógico ou um adaptador de nível lógico para comunicação entre módulos de 3.3V e 5V).
+
+### Configuração e Comunicação:
+
+#### Modo de Comunicação:
+
+- O módulo Bluetooth pode operar em diferentes modos, como o modo comandos (AT) e modo de comunicação serial.
+
+#### Comandos AT:
+
+- O modo AT permite configurar o módulo Bluetooth.
+- Por exemplo, é possível alterar o nome do dispositivo, o código PIN, a taxa de baud rate, etc.
+
+#### Comunicação Serial:
+
+- No modo de comunicação serial, o módulo Bluetooth é tratado como uma porta serial.
+- `Serial.begin()` é usado para iniciar a comunicação serial no Arduino.
+- `Serial.print()` e `Serial.read()` são utilizados para enviar e receber dados entre o Arduino e o dispositivo Bluetooth.
+
+### Exemplo Básico:
+
+#### Configuração Inicial:
+
+```cpp
+#include <SoftwareSerial.h>
+
+SoftwareSerial bluetooth(10, 11); // RX, TX
+
+void setup() {
+  Serial.begin(9600); // Inicia a comunicação serial com o computador
+  bluetooth.begin(9600); // Inicia a comunicação serial com o módulo Bluetooth
+}
+
+void loop() {
+  if (bluetooth.available()) {
+    char received = bluetooth.read();
+    Serial.print(received); // Envia o que foi recebido para o monitor serial
+  }
+
+  if (Serial.available()) {
+    char toSend = Serial.read();
+    bluetooth.print(toSend); // Envia o que foi recebido do computador para o módulo Bluetooth
+  }
+}
+```
+
+### Considerações Finais:
+
+- O módulo Bluetooth é uma excelente maneira de adicionar conectividade sem fio a projetos com Arduino.
+- As possibilidades incluem controlar dispositivos remotamente, trocar dados entre dispositivos, criar interfaces de usuário para dispositivos móveis e muito mais.
+
+### Exercício:
+
+Tente estabelecer uma conexão entre o módulo Bluetooth e o Arduino, e envie uma mensagem do seu smartphone (usando um aplicativo de terminal Bluetooth) para o Arduino. Exiba essa mensagem no monitor serial do Arduino.
+
+Lembre-se sempre de verificar as especificações do módulo Bluetooth que está utilizando para garantir o correto funcionamento e a conexão adequada com o Arduino.
+
 ## Projetos de exemplo:
 
 ### Robô simples
