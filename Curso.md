@@ -1971,6 +1971,126 @@ Tente estabelecer uma conexão entre o módulo Bluetooth e o Arduino, e envie um
 
 Lembre-se sempre de verificar as especificações do módulo Bluetooth que está utilizando para garantir o correto funcionamento e a conexão adequada com o Arduino.
 
+### Biblioteca Ethernet:
+
+- **Ethernet Shield:** Para utilizar a biblioteca Ethernet, geralmente é necessário o uso de um shield (placa de expansão) Ethernet, como o Ethernet Shield ou algum módulo específico que ofereça essa conectividade.
+  
+- **Funcionalidades:** A biblioteca Ethernet permite ao Arduino:
+  - Inicializar e configurar uma conexão Ethernet.
+  - Usar protocolos TCP e UDP para se comunicar com outros dispositivos na rede.
+  - Criar um servidor para atender solicitações de outros dispositivos (por exemplo, uma página web ou serviço).
+
+### Exemplo de Uso Básico:
+
+Aqui está um exemplo simples de como usar a biblioteca Ethernet para criar um servidor web que responde a solicitações HTTP:
+
+```cpp
+#include <SPI.h>
+#include <Ethernet.h>
+
+// Definindo o MAC address e o endereço IP do Arduino na rede
+byte mac[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
+IPAddress ip(192, 168, 1, 177);
+
+EthernetServer server(80); // Inicializa o servidor na porta 80
+
+void setup() {
+  Ethernet.begin(mac, ip); // Inicia a conexão Ethernet com o endereço IP definido
+  server.begin(); // Inicia o servidor
+}
+
+void loop() {
+  EthernetClient client = server.available(); // Verifica se há clientes conectados
+
+  if (client) { // Se houver um cliente
+    if (client.connected()) { // Se o cliente estiver conectado
+      client.println("HTTP/1.1 200 OK"); // Envia um cabeçalho HTTP de resposta
+      client.println("Content-Type: text/html");
+      client.println(); // Linha em branco entre o cabeçalho e o corpo da resposta
+      client.println("<h1>Hello, Arduino Ethernet!</h1>"); // Envia uma página HTML simples
+      delay(100); // Pequena pausa
+      client.stop(); // Encerra a conexão
+    }
+  }
+}
+```
+
+### Explicação do Código:
+
+- Incluímos as bibliotecas necessárias (SPI e Ethernet).
+- Definimos o MAC address e o endereço IP do Arduino na rede.
+- Inicializamos a conexão Ethernet com `Ethernet.begin()`.
+- Criamos um servidor na porta 80 com `EthernetServer`.
+- No loop, verificamos se há clientes conectados ao servidor.
+- Se um cliente estiver conectado, enviamos uma resposta HTTP simples e encerramos a conexão.
+
+### Observações:
+
+- Certifique-se de ajustar o endereço IP para a sua rede, evitando conflitos com outros dispositivos.
+- Este é apenas um exemplo simples. A biblioteca Ethernet do Arduino oferece muito mais funcionalidades, como clientes HTTP, UDP, entre outras.
+
+Esse é um ponto de partida para começar a usar a biblioteca Ethernet no Arduino. Experimente e explore os recursos para criar soluções mais avançadas de comunicação em rede com sua placa Arduino.
+
+### Biblioteca Wifi:
+
+- **ESP8266/ESP32:** Esses módulos são comumente usados com a biblioteca WiFi do Arduino. Eles oferecem conectividade Wi-Fi e são compatíveis com a IDE do Arduino.
+
+- **Funcionalidades:** Com a biblioteca WiFi do Arduino, você pode:
+  - Conectar-se a redes Wi-Fi existentes.
+  - Configurar o dispositivo como um ponto de acesso (Access Point).
+  - Realizar solicitações HTTP, MQTT ou outras operações de rede.
+
+### Exemplo de Uso Básico:
+
+Aqui está um exemplo simples de como usar a biblioteca WiFi para conectar seu Arduino a uma rede Wi-Fi e recuperar um conteúdo da web usando um módulo ESP8266:
+
+```cpp
+#include <ESP8266WiFi.h>
+
+const char *ssid = "nome_da_rede_wifi";
+const char *password = "senha_da_rede_wifi";
+
+void setup() {
+  Serial.begin(115200);
+  delay(10);
+
+  Serial.println();
+  Serial.print("Conectando-se a ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Conectado à rede WiFi");
+  Serial.println("Endereço IP: ");
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+  // Seu código aqui...
+}
+```
+
+### Explicação do Código:
+
+- Incluímos a biblioteca `ESP8266WiFi.h`.
+- Definimos o SSID (nome da rede) e a senha da rede Wi-Fi.
+- No `setup()`, iniciamos a comunicação serial e tentamos conectar o ESP8266 à rede Wi-Fi usando `WiFi.begin(ssid, password)`.
+- Aguardamos a conexão ser estabelecida e, se for bem-sucedida, exibimos o endereço IP local na porta serial.
+
+### Observações:
+
+- A função `WiFi.begin(ssid, password)` é usada para conectar-se à rede Wi-Fi.
+- É crucial garantir que o SSID e a senha fornecidos sejam os corretos para a rede Wi-Fi desejada.
+- Este é um exemplo básico. A biblioteca WiFi do Arduino oferece recursos mais avançados para operações de rede e conectividade Wi-Fi.
+
+Isso serve como um ponto de partida para usar a biblioteca WiFi com o Arduino e os módulos ESP8266/ESP32. Explore as funcionalidades adicionais e recursos para desenvolver aplicações mais complexas que envolvam comunicação sem fio.
+
 ## Projetos de exemplo:
 
 ### Robô simples
